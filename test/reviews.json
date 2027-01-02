@@ -6,10 +6,10 @@
       "title": "Change 0264 — Split Clamp Block tutorial with semantic fillets",
       "branch": "issue/692-split-clamp-block",
       "source": "43d3852c03816ca9e5d5a1cfe9202ad470f85de4",
-      "head": "43d3852c03816ca9e5d5a1cfe9202ad470f85de4",
+      "head": "02f53f6af36c5f6deb543a6463b1ce1666fa0c0c",
       "run": 53301133973,
       "attempt": 1,
-      "status": "current"
+      "status": "stale"
     },
     {
       "number": 673,
