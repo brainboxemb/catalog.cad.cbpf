@@ -5,11 +5,11 @@
       "number": 696,
       "title": "Change 0265 — Honeycomb Grille first tutorial stage",
       "branch": "issue/695-honeycomb-grille",
-      "source": "dbc44c2f344d82c371b4539e7fa7f11048190aac",
+      "source": "afa0d203d8a9bd6dfcea80ffe8085b2ab1c0fdf7",
       "head": "afa0d203d8a9bd6dfcea80ffe8085b2ab1c0fdf7",
-      "run": 53309362402,
+      "run": 53315720672,
       "attempt": 1,
-      "status": "stale"
+      "status": "current"
     },
     {
       "number": 693,
