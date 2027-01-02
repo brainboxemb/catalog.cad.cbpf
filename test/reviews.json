@@ -3,7 +3,7 @@
   "reviews": [
     {
       "number": 693,
-      "title": "Change 0264 — Split Clamp Block initial tutorial",
+      "title": "Change 0264 — Split Clamp Block tutorial with semantic fillets",
       "branch": "issue/692-split-clamp-block",
       "source": "84450dd160f1d896ccb835edbf4280d16910ec56",
       "head": "43d3852c03816ca9e5d5a1cfe9202ad470f85de4",
