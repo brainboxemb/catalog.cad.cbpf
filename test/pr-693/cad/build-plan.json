@@ -7,19 +7,19 @@
   },
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
-    "snapshot": "step0195",
-    "version": "70a480d8665de1a043962edbd824f617bea98704"
+    "snapshot": "step0199",
+    "version": "d512c0c8f9db728b10be46415ad91ecafa0e0498"
   },
   "models": [
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "04f4df933bed905fdcb10012d7fb7bcc37f1de51",
+      "built_source_sha": "43d3852c03816ca9e5d5a1cfe9202ad470f85de4",
       "built_toolchain": {
         "forge": {
           "repository": "brainboxemb/lib.py.cad.cbpf",
-          "snapshot": "step0195",
-          "version": "70a480d8665de1a043962edbd824f617bea98704"
+          "snapshot": "step0199",
+          "version": "d512c0c8f9db728b10be46415ad91ecafa0e0498"
         },
         "solidcraft": {
           "allowed_paths": [
@@ -43,12 +43,12 @@
       "owner": "split-clamp-block",
       "priority": 10,
       "review": {
-        "build_status": "failed",
-        "failure_stage": "execute_model",
-        "message": "Feature mirror requires supported applied feature sources.",
-        "preview": "stale",
-        "source_sha": "84450dd160f1d896ccb835edbf4280d16910ec56",
-        "verification_status": "not_run"
+        "build_status": "passed",
+        "failure_stage": "verification",
+        "message": "Body 0: volume 1251674.0499979164 != 1251673.9786191923",
+        "preview": "current",
+        "source_sha": "43d3852c03816ca9e5d5a1cfe9202ad470f85de4",
+        "verification_status": "failed"
       },
       "root": "models/basic/split_clamp_block",
       "snapshot": {
@@ -62,8 +62,8 @@
   "namespace": "test",
   "review_run": {
     "attempt": 1,
-    "id": 53277210427,
-    "number": 2276
+    "id": 53301133973,
+    "number": 2277
   },
   "schema": 1,
   "solidcraft": {
@@ -74,6 +74,6 @@
     "version": "0.79.0"
   },
   "source_ref": "issue/692-split-clamp-block",
-  "source_sha": "84450dd160f1d896ccb835edbf4280d16910ec56",
+  "source_sha": "43d3852c03816ca9e5d5a1cfe9202ad470f85de4",
   "verification": "full"
 }

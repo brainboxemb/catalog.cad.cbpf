@@ -340,6 +340,12 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
       "command": "sketch.create",
       "params": {
         "name": "Top pad",
@@ -403,23 +409,33 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
       "command": "solid.extrude",
       "params": {
         "sketch": 5,
         "direction": "positive",
-        "operation": "new",
-        "distance": "pad_height_mm"
+        "operation": "join",
+        "distance": "pad_height_mm",
+        "targets": [
+          "Body1"
+        ]
       }
     },
     {
-      "command": "solid.combine",
+      "command": "model.faces",
       "params": {
-        "operation": "join",
-        "target": "Body1",
-        "tools": [
-          "Body2"
-        ],
-        "keep_tools": false
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 6
       }
     },
     {
@@ -482,13 +498,19 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 8
+        "sketch": 7
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 8,
+        "sketch": 7,
         "direction": "symmetric",
         "operation": "join",
         "distance": "rib_length_mm",
@@ -496,6 +518,18 @@
           "Body1"
         ],
         "profiles": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 8
       }
     },
     {
@@ -558,13 +592,19 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 10
+        "sketch": 9
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 10,
+        "sketch": 9,
         "direction": "negative",
         "operation": "cut",
         "distance": "front_hole_depth_mm",
@@ -575,9 +615,21 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
       "command": "timeline.inspect",
       "params": {
-        "feature": 11
+        "feature": 10
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {
@@ -587,6 +639,12 @@
           "Extrude4"
         ],
         "plane": "XZ"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {
@@ -700,13 +758,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 13
+        "sketch": 12
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 13,
+        "sketch": 12,
         "direction": "positive",
         "operation": "cut",
         "distance": "groove_depth_mm",
@@ -721,6 +779,12 @@
             ]
           }
         ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {
@@ -810,43 +874,17 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 15
-      }
-    },
-    {
-      "command": "construct.plane.offset",
-      "params": {
-        "name": "ConstructionPlane1",
-        "base": {
-          "origin": [
-            0.0,
-            "(groove_span_mm / 2)",
-            0.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "offset": 0
+        "sketch": 14
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 15,
+        "sketch": 14,
         "direction": "positive",
         "operation": "cut",
         "distance": "groove_line_width_mm",
-        "from": {
-          "plane": 16
-        },
+        "start_offset": "(-(groove_span_mm / 2))",
         "targets": [
           "Body1"
         ]
@@ -855,7 +893,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 17
+        "feature": 15
       }
     },
     {
@@ -868,20 +906,90 @@
       }
     },
     {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
       "command": "solid.fillet",
       "params": {
         "body": "Body1",
         "edges": [
-          [
-            0,
-            -50,
-            140
-          ],
-          [
-            0,
-            50,
-            140
-          ]
+          {
+            "body": "Body1",
+            "index": 0
+          },
+          {
+            "body": "Body1",
+            "index": 1
+          },
+          {
+            "body": "Body1",
+            "index": 5
+          },
+          {
+            "body": "Body1",
+            "index": 6
+          },
+          {
+            "body": "Body1",
+            "index": 7
+          },
+          {
+            "body": "Body1",
+            "index": 8
+          },
+          {
+            "body": "Body1",
+            "index": 9
+          },
+          {
+            "body": "Body1",
+            "index": 11
+          },
+          {
+            "body": "Body1",
+            "index": 20
+          },
+          {
+            "body": "Body1",
+            "index": 25
+          },
+          {
+            "body": "Body1",
+            "index": 27
+          },
+          {
+            "body": "Body1",
+            "index": 33
+          },
+          {
+            "body": "Body1",
+            "index": 34
+          },
+          {
+            "body": "Body1",
+            "index": 35
+          },
+          {
+            "body": "Body1",
+            "index": 36
+          },
+          {
+            "body": "Body1",
+            "index": 37
+          },
+          {
+            "body": "Body1",
+            "index": 38
+          }
         ],
         "tangent_chain": true,
         "radius": "end_fillet_mm",
@@ -889,20 +997,36 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
       "command": "solid.fillet",
       "params": {
         "body": "Body1",
         "edges": [
-          [
-            -4,
-            0,
-            0
-          ],
-          [
-            4,
-            0,
-            0
-          ]
+          {
+            "body": "Body1",
+            "index": 206
+          },
+          {
+            "body": "Body1",
+            "index": 208
+          }
         ],
         "tangent_chain": true,
         "radius": "split_fillet_mm",
@@ -910,20 +1034,30 @@
       }
     },
     {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
       "command": "solid.fillet",
       "params": {
         "body": "Body1",
         "edges": [
-          [
-            45,
-            -50,
-            70
-          ],
-          [
-            45,
-            50,
-            70
-          ]
+          {
+            "body": "Body1",
+            "index": 7
+          },
+          {
+            "body": "Body1",
+            "index": 11
+          }
         ],
         "tangent_chain": true,
         "radius": "bore_fillet_mm",
@@ -931,19 +1065,15 @@
       }
     },
     {
-      "command": "solid.fillet",
+      "command": "model.edges",
       "params": {
-        "body": "Body1",
-        "edges": [
-          [
-            0,
-            -8,
-            142
-          ]
-        ],
-        "tangent_chain": true,
-        "radius": "pad_fillet_mm",
-        "fit": "exact"
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {
@@ -951,36 +1081,69 @@
       "params": {
         "body": "Body1",
         "edges": [
-          [
-            -72,
-            -20,
-            78
-          ],
-          [
-            -72,
-            20,
-            78
-          ],
-          [
-            -72,
-            -20,
-            88
-          ],
-          [
-            -72,
-            20,
-            88
-          ],
-          [
-            -72,
-            -20,
-            98
-          ],
-          [
-            -72,
-            20,
-            98
-          ]
+          {
+            "body": "Body1",
+            "index": 177
+          },
+          {
+            "body": "Body1",
+            "index": 178
+          },
+          {
+            "body": "Body1",
+            "index": 179
+          },
+          {
+            "body": "Body1",
+            "index": 180
+          }
+        ],
+        "tangent_chain": false,
+        "radius": "pad_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          {
+            "body": "Body1",
+            "index": 62
+          },
+          {
+            "body": "Body1",
+            "index": 63
+          },
+          {
+            "body": "Body1",
+            "index": 64
+          },
+          {
+            "body": "Body1",
+            "index": 65
+          },
+          {
+            "body": "Body1",
+            "index": 66
+          },
+          {
+            "body": "Body1",
+            "index": 67
+          }
         ],
         "tangent_chain": false,
         "radius": "rib_fillet_mm",
@@ -988,54 +1151,15 @@
       }
     },
     {
-      "command": "solid.fillet",
+      "command": "model.edges",
       "params": {
-        "body": "Body1",
-        "edges": [
-          [
-            -44,
-            -50,
-            20
-          ],
-          [
-            56,
-            -50,
-            20
-          ],
-          [
-            -44,
-            -50,
-            120
-          ],
-          [
-            56,
-            -50,
-            120
-          ],
-          [
-            -44,
-            50,
-            20
-          ],
-          [
-            56,
-            50,
-            20
-          ],
-          [
-            -44,
-            50,
-            120
-          ],
-          [
-            56,
-            50,
-            120
-          ]
-        ],
-        "tangent_chain": false,
-        "radius": "hole_fillet_mm",
-        "fit": "exact"
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {
@@ -1043,16 +1167,69 @@
       "params": {
         "body": "Body1",
         "edges": [
-          [
-            -70,
-            0,
-            70
-          ],
-          [
-            -70,
-            0,
-            71
-          ]
+          {
+            "body": "Body1",
+            "index": 139
+          },
+          {
+            "body": "Body1",
+            "index": 140
+          },
+          {
+            "body": "Body1",
+            "index": 141
+          },
+          {
+            "body": "Body1",
+            "index": 142
+          },
+          {
+            "body": "Body1",
+            "index": 173
+          },
+          {
+            "body": "Body1",
+            "index": 174
+          },
+          {
+            "body": "Body1",
+            "index": 175
+          },
+          {
+            "body": "Body1",
+            "index": 176
+          }
+        ],
+        "tangent_chain": false,
+        "radius": "hole_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          {
+            "body": "Body1",
+            "index": 79
+          },
+          {
+            "body": "Body1",
+            "index": 214
+          }
         ],
         "tangent_chain": true,
         "radius": "groove_fillet_mm",
