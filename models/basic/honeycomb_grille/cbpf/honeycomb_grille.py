@@ -1,33 +1,44 @@
-"""Honeycomb grille: first-stage mounting flange."""
+"""Honeycomb Grille: mounting flange and tapered upper housing."""
 
 from cbpf import *
 
 
 @component
 class HoneycombGrille:
-    """Centered mounting flange with equal corner setbacks."""
+    """Two chamfered squares with a straight and a tapered extrusion."""
 
     size_mm = 100
     flange_chamfer_mm = 10
     flange_thickness_mm = 3
+    upper_chamfer_mm = 30
+    upper_height_mm = 12
+    upper_taper_deg = -30
 
     def build(self):
-        """Draw and extrude the mounting flange."""
-        half_size = half(self.size_mm)
-        c = self.flange_chamfer_mm
-        flat = self.size_mm - 2 * c
-
+        """Draw the two profiles and apply the upper extrusion to the flange."""
         with Sketch("Mounting flange", plane=Plane.XY) as profile:
-            # Equal setbacks on the two sides of each original square corner.
-            Path2D([
-                Start(-half_size + c, -half_size),
-                Right(flat),
-                LineBy(c, c),
-                Up(flat),
-                LineBy(-c, c),
-                Left(flat),
-                LineBy(-c, -c),
-                Down(flat),
-                Close(),
-            ])
-        return profile.extrude(self.flange_thickness_mm).with_appearance("#FFD21A")
+            self._chamfered_square(self.flange_chamfer_mm)
+        flange = profile.extrude(self.flange_thickness_mm)
+
+        with Sketch("Upper housing", plane=flange.top) as profile:
+            self._chamfered_square(self.upper_chamfer_mm)
+        housing = profile.extrude(
+            self.upper_height_mm, taper_deg=self.upper_taper_deg
+        )
+        return (flange + housing).with_appearance("#FFD21A")
+
+    def _chamfered_square(self, chamfer):
+        """Draw the eight straight segments of a square with equal corner setbacks."""
+        h = half(self.size_mm)
+        flat = self.size_mm - 2 * chamfer
+        Path2D([
+            Start(-h + chamfer, -h),
+            Right(flat),
+            LineBy(chamfer, chamfer),
+            Up(flat),
+            LineBy(-chamfer, chamfer),
+            Left(flat),
+            LineBy(-chamfer, -chamfer),
+            Down(flat),
+            Close(),
+        ])

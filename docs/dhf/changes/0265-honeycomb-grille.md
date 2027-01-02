@@ -6,7 +6,7 @@
 | Decision | Maintainer supplied the first two sketch dimensions and extrusion settings, 2027-01-02 |
 | Issue | [#695](https://github.com/brainboxemb/catalog.cad.cbpf/issues/695) |
 | Baseline | `ad57954245f0e3678e62e1175448f7359f0a61e3` |
-| Dependencies | Catalog pin S0193, SolidCraft 0.79.0 |
+| Dependencies | S0200 required; SolidCraft 0.79.0 unchanged |
 | Source | [SolidCraft: 3D modeling step by step - Exercise 2](https://www.youtube.com/watch?v=cgile4qB4mg) |
 
 ## Summary
@@ -38,7 +38,7 @@ The overall nominal height of the joined housing is 15 mm.
 | R2 | 3 mm flange extrusion | One closed body, volume 29400 mm³, bounds Z 0–3 |
 | R3 | Upper section with four 30 mm equal setbacks | Initial section area 8200 mm², upper sketch on flange top |
 | R4 | 12 mm extrusion with inward taper of 30 degrees | Top width 86.1435935394 mm, top corner setback 25.9415525106 mm; combined volume 114730.626471525 mm³; Z max 15 |
-| R5 | Editable dimensions | Saved edits to the flange size/chamfer/thickness and, when supported, the upper setback, height and taper |
+| R5 | Editable dimensions | Saved edits to the flange size/chamfer/thickness and the upper setback, height and taper |
 | R6 | Preserve requested CAD construction | Two sketches and two extrusions; no arbitrary helper plane or loft substitution |
 | R7 | TEST preview | Exact source and measured geometry, no permanent activation |
 
@@ -48,13 +48,13 @@ model verification specification.
 
 ## API review and limitation
 
-The current catalog pin and accepted S0199 both provide Path2D, relative
+The original catalog pin and accepted S0199 both provide Path2D, relative
 straight segments, Sketch and finite extrude with taper_deg. Native
 post-construction 2D chamfer is not in the public API (CBPF #304).
 The initial flange expresses the exact chamfered-square outline using
 a dimension-driven Path2D with four diagonal segments.
 
-The current ExtrudeIR rejects a nonzero taper on Path2D or Polygon2D,
+Before S0200, ExtrudeIR rejects a nonzero taper on Path2D or Polygon2D,
 even for one simple closed convex region. Only a rectangle or circle
 is admitted. This is a verified CBPF definition restriction, not a
 demonstrated SolidCraft limitation. The requested upper sketch and
@@ -81,4 +81,14 @@ does not match the tutorial.
 ## Open questions
 
 - Later hole positions, inner opening and honeycomb details: awaiting tutorial steps.
-- Exact support for tapered polygon extrusion on the pinned backend: probe pending.
+- Taper support: demonstrated directly in SolidCraft and through the S0200 candidate; accepted snapshot integration and focused catalog build remain required.
+
+## S0200 implementation and verification
+
+CBPF PR #1213 removes the geometry-class restriction from the existing
+extrusion operation. The same Path2D profile and taper argument now
+produce a native join. Diagnostic 53311940169 verifies the complete
+class-based model, exact cap area and all six saved parameter edits and
+restorations; the focused and full library tests also passed. Retain the
+ordinary catalog TEST gate and keep the model inactive until the next
+tutorial stages are supplied. No hole or grille dimensions are assumed.

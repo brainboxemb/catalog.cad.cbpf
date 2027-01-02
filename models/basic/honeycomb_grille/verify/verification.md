@@ -35,13 +35,18 @@ The upper values assume an inward offset normal to each edge, not
 uniform scaling of the octagonal profile. The given -30 degree taper
 specifies that contraction in the existing CBPF taper convention.
 
-## Current verification
+## Verification of the first stage
 
-The current draft contains only the flange. Verify its closed body,
-bounds and analytic volume at nominal size and the three edits to
-square size, equal corner setback and thickness. Absolute limits are
-0.01 mm and 0.05 mm³. The corresponding upper section and taper edits
-are still pending. CBPF's accepted extrusion contract rejects taper
-on an arbitrary closed Path2D. No upper feature is claimed verified.
-The missing functionality is tracked in CBPF #450; sketch chamfer
-editing is a separate request in #304.
+The class-based CBPF S0200 candidate passed the independent full-stage
+diagnostic [53311940169](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53311940169).
+It produced one closed body, volume 114730.62647152507 mm³ and the
+expected top area. Two sketches and two native extrusions; no additional
+construction plane or loft. Save/reopen, edit and restore all six
+dimensions. The focused S0200 comparison 53312911928 and full Draft
+53312844362 also passed the tapered-region and regression tests.
+The catalog checks preserve the independent reference, 0.01 mm and
+0.05 mm³ absolute limits and test all six dimensions independently.
+Catalog execution is required after adoption of the accepted snapshot.
+
+The separate native sketch corner-chamfer API request #304 remains
+open. The eight straight sketch segments are dimension-driven.
