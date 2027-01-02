@@ -44,32 +44,39 @@ class SplitClampBlock:
 
     def build(self):
         """Build the block, raised details, holes and housing seams."""
-        base = self._build_block()
-        body = base + self._build_top_pad()
-        body = body + self._build_side_ribs()
+        base, outer, bore, slit = self._build_block()
+        pad = self._build_top_pad()
+        with feature("TopPad"):
+            body = base + pad
+        ribs = self._build_side_ribs()
+        with feature("SideRibs"):
+            body = body + ribs
         front_holes = self._build_front_holes(base)
-        body = body - front_holes
+        with feature("FrontHoles"):
+            body = body - front_holes
         body = body.mirror(Plane.XZ, source=front_holes)
-        body = body - self._build_side_groove()
+        groove, outer_bottom, inner_bottom = self._build_side_groove()
+        body = body - groove
         wrap_groove = self._build_wrap_groove()
         body = body - wrap_groove
         body = body.mirror(Plane.XZ, source=wrap_groove)
-        body = self._finish_edges(body)
+        body = self._finish_edges(body, outer, bore, slit, outer_bottom, inner_bottom)
         return body.with_appearance("#A0A8AC")
 
     def _build_block(self):
         """Draw the complete front profile without trimming individual curves."""
         with Sketch("Open clamp profile", plane=Plane.XZ) as profile:
-            RoundedRectangle2D(
+            outer = RoundedRectangle2D(
                 self.width_mm, self.height_mm, radius=self.corner_radius_mm,
             ).move(y=half(self.height_mm))
-            Circle2D(d=self.bore_diameter_mm).move(y=half(self.height_mm))
-            Rectangle2D(self.split_width_mm, half(self.height_mm)).move(
+            bore = Circle2D(d=self.bore_diameter_mm).move(y=half(self.height_mm))
+            slit = Rectangle2D(self.split_width_mm, half(self.height_mm)).move(
                 y=half(half(self.height_mm)),
             )
-        return profile.extrude(
+        base = profile.extrude(
             self.depth_mm, dir=Direction.BOTH, profiles=[(55, 70)],
         )
+        return base, outer.profile, bore.profile, slit.profile
 
     def _build_top_pad(self):
         """Raise the centered slot-shaped pad on the top surface."""
@@ -118,21 +125,25 @@ class SplitClampBlock:
         radius = self.groove_corner_radius_mm
         # The YZ sketch is on the original left wall, before the ribs.
         with Sketch("Grip seam", plane=Plane.YZ, offset=-half(self.width_mm)) as seam:
-            Path2D([
+            outer = Path2D([
                 Start(-half(span), bottom, radius=radius),
                 Right(span, name="outer_bottom"),
                 Up(top - bottom, radius=radius),
                 Left(span),
                 Close(),
             ])
-            Path2D([
+            inner = Path2D([
                 Start(-half(span) + line, bottom + line, radius=radius - line),
                 Right(span - 2 * line, name="inner_bottom"),
                 Up(top - bottom - 2 * line, radius=radius - line),
                 Left(span - 2 * line),
                 Close(),
             ])
-        return seam.extrude(self.groove_depth_mm, profiles=[(0, 70.5)])
+        # Select the material between the two curves using its initial location.
+        groove = seam.extrude(
+            self.groove_depth_mm, profiles=[(0, num(bottom + half(line)))],
+        )
+        return groove, outer.segments["outer_bottom"], inner.segments["inner_bottom"]
 
     def _build_wrap_groove(self):
         """Continue one seam over the top and down the opposite side."""
@@ -161,50 +172,32 @@ class SplitClampBlock:
             self.groove_line_width_mm, start_offset=-half(self.groove_span_mm),
         )
 
-
-    def _finish_edges(self, body):
+    def _finish_edges(self, body, outer, bore, slit, outer_bottom, inner_bottom):
         """Round the exposed edges in the tutorial's finishing order."""
-        # Pick the outer perimeter only; the bore, slit and holes have
-        # their own smaller radii.
         body = body.fillet(
-            self.end_fillet_mm,
-            edges=[(0, -50, 140), (0, 50, 140)],
-            tangent_chain=True,
+            self.end_fillet_mm, edges=Edges.from_profile(outer), tangent_chain=True,
         )
         body = body.fillet(
-            self.split_fillet_mm,
-            edges=[(-4, 0, 0), (4, 0, 0)],
-            tangent_chain=True,
+            self.split_fillet_mm, edges=Edges.between(outer, slit), tangent_chain=True,
         )
         body = body.fillet(
-            self.bore_fillet_mm,
-            edges=[(45, -50, 70), (45, 50, 70)],
-            tangent_chain=True,
+            self.bore_fillet_mm, edges=Edges.from_profile(bore), tangent_chain=True,
         )
         body = body.fillet(
-            self.pad_fillet_mm,
-            edges=[(0, -8, 142)],
-            tangent_chain=True,
+            self.pad_fillet_mm, edges=Edges.from_operation("TopPad", faces=(Faces.TOP,)),
         )
         body = body.fillet(
             self.rib_fillet_mm,
-            edges=[
-                (-72, -20, 78), (-72, 20, 78),
-                (-72, -20, 88), (-72, 20, 88),
-                (-72, -20, 98), (-72, 20, 98),
-            ],
+            edges=Edges.from_operation("SideRibs", faces=(Faces.FRONT, Faces.BACK)),
         )
         body = body.fillet(
             self.hole_fillet_mm,
-            edges=[
-                (-44, -50, 20), (56, -50, 20),
-                (-44, -50, 120), (56, -50, 120),
-                (-44, 50, 20), (56, 50, 20),
-                (-44, 50, 120), (56, 50, 120),
-            ],
+            edges=Edges.from_operation(
+                "FrontHoles", faces=(Faces.FRONT, Faces.BACK), include_repeated=True,
+            ),
         )
         return body.fillet(
             self.groove_fillet_mm,
-            edges=[(-70, 0, 70), (-70, 0, 71)],
+            edges=Edges.between(outer, outer_bottom) + Edges.between(outer, inner_bottom),
             tangent_chain=True,
         )

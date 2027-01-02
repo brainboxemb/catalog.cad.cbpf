@@ -18,8 +18,8 @@ generated:
 dependencies:
   forge:
     repository: brainboxemb/lib.py.cad.cbpf
-    version: 70a480d8665de1a043962edbd824f617bea98704
-    snapshot: step0195
+    version: d512c0c8f9db728b10be46415ad91ecafa0e0498
+    snapshot: step0199
   solidcraft:
     image: ghcr.io/brainboxemb/cad-solidcraft:v0.3.21
     version: 0.79.0

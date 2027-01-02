@@ -2,11 +2,11 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft, initial tutorial steps |
+| Status | Draft, finishing and semantic selection |
 | Issue | [#692](https://github.com/brainboxemb/catalog.cad.cbpf/issues/692) |
 | Decision | Maintainer supplied dimensions and sequence on 2027-01-01 |
 | Base | ad57954245f0e3678e62e1175448f7359f0a61e3 |
-| Dependencies | CBPF S0194 (`b94b8531faebe01301f0883dd7144c870e6484e2`), SolidCraft 0.79.0 (unchanged) |
+| Dependencies | CBPF S0199 (`d512c0c8f9db728b10be46415ad91ecafa0e0498`), SolidCraft 0.79.0 (unchanged) |
 
 ## Summary
 
@@ -175,3 +175,27 @@ The offset-sketch implementation was refused before CAD execution in run 5327485
 The seam construction passed run 53275225463, including all nine saved edits. Apply the requested seven groups of fillets in the original order. Test R2 rib ends and R1 narrow groove lips directly in SolidCraft. The separate CadQuery model verifies the other blends, with R1.99 accepted for the rib ends; its exact R2 limit is calculated from the half-cylinder cross-section. The draft's expected volumes use that limit until the SolidCraft result is known. The fixed edge picks describe the initial design only; test all nine existing edits to ensure they remain associated. No library change or dependency change is included.
 
 Exact R2 rib rounding was attempted in run 53275887255. SolidCraft refused it at (-72,-20,78), explicitly reporting a geometric limiting-radius degeneracy, not a CBPF translation error. Use the tutorial's R1.99 value; independent CadQuery results are available for this radius. Update expected volumes and remaining straight rib intervals to that actual design. The preceding four fillets reached the CAD engine without a refusal. The last two groups and complete saved-model geometry still require the new build.
+
+## Finish using original sketches and applied features
+
+Retain the complete tutorial geometry and all seven fillet groups.
+Use CBPF S0199 for original profile rims and shared side edges, S0198
+for named extrusion ends and S0197 for original/mirrored cut entrances.
+The authored sketch entities and groove segment references replace the
+previous fixed XYZ edge picks. The original feature order is unchanged.
+The initial U-groove region point follows the bottom and line width.
+No extra construction plane, primitive-specific selection or private
+API is introduced.
+
+| Requirement | Verification |
+| --- | --- |
+| Seven specified fillet groups, no fixed edge picks | Review model source and actual selected edge groups |
+| Preserve original geometry and editable dimensions | Existing independent volume, local walls, blind floors, bounds and nine saved edits; additional fresh/saved width, height and depth diagnostic |
+| Rib ends follow the requested count | Fresh 2/4 count builds; saved count edits remain an open requirement in CBPF #1205 |
+| Keep all acceptance limits | Retain the 0.05 mm³ independent volume limit; resolve or explicitly review catalog #694 |
+| Adopt S0199 | Exact accepted immutable snapshot; focused TEST build, then full active catalog regression before merge |
+
+Do not activate or merge the incomplete owner. Retain the provisional
+rib pitch and geometry assumptions; no new dimensions are approved here.
+
+The S0199 DEV merge `b42ac80d` passed permanent verification [53299699557](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53299699557). Archive [53300980320](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53300980320) produced the identical source tree at snapshot `d512c0c8f9db728b10be46415ad91ecafa0e0498`. Extended verification is tracked separately in run 53300982657. The focused TEST candidate retains the existing independent expected values and limits. Full active inventory regression and unresolved geometry/count checks remain required before merging the root pin.

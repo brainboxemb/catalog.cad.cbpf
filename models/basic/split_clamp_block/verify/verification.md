@@ -75,6 +75,28 @@ They are not included in the current volume target.
 
 ## Final edge treatments — candidate
 
-The finishing order and radii follow the tutorial: outer ends R8, bottom split R2, bore rims R2, pad rim R1.5, rib ends R2, eight hole rims R1, seam lips R1. Select the corresponding original edges, not every edge of a cap. Tangent chains include the rest of the outer perimeter and seam lips. Point picks are fixed initial locations in the owner frame; their saved parameter behavior must be checked. The independent CadQuery reference, built from the dimensions without reading CBPF output, accepted R1.99 rib ends but refused the exact R2 nominal fillet. The nominal R2 candidate volume is the analytic limit of the separate rib end blends (1251673.7637018461 mm³). This is a proposed target, not a passed result. The remaining straight rib walls are 36 mm long, and each shallow hole has a 2 mm straight wall below its rounded entrance. Retain all nine parameter checks using independent finished-state reference volumes. Do not approve a different radius or a missing edge without recording it.
+The finishing order and radii follow the tutorial: outer ends R8, bottom split R2, bore rims R2, pad rim R1.5, rib ends R2, eight hole rims R1, seam lips R1. Select the corresponding original edges, not every edge of a cap. Tangent chains include the rest of the outer perimeter and seam lips. Select the original rounded rectangle, bore and slit from the sketch. Select the raised pad, patterned ribs and mirrored hole entrances from their applied features. Select the groove lips using the named lower segments and the original outer profile. No fixed 3D edge picks remain. The independent CadQuery reference, built from the dimensions without reading CBPF output, accepted R1.99 rib ends but refused the exact R2 nominal fillet. The nominal R2 candidate volume is the analytic limit of the separate rib end blends (1251673.7637018461 mm³). This is a proposed target, not a passed result. The remaining straight rib walls are 36 mm long, and each shallow hole has a 2 mm straight wall below its rounded entrance. Retain all nine parameter checks using independent finished-state reference volumes. Do not approve a different radius or a missing edge without recording it.
 
 SolidCraft 0.79.0 refused the exact R2 rib-end fillet (run 53275887255): the rolling ball spans the entire end face. It reports R1.999 as feasible. Use R1.99, the tutorial value and the independently verified CadQuery radius. The finished reference volume is 1251673.9786191923 mm³, with 36.02 mm straight rib walls. The same nine saved edits retain the original independent tolerances.
+
+## Selection and saved-model limitations
+
+The S0199 consumer diagnostic compared the seven semantic fillet groups
+with the previous point-selected model. All nominal face signatures and
+nine saved edits matched. The later width (144 mm), height (144 mm) and
+depth (104 mm) checks matched a fresh build of each design. The initial
+side-groove region point is calculated from the groove bottom and line
+width so a fresh height edit selects the intended region. It is not a
+fillet edge pick.
+
+Fresh builds with two or four ribs select four or eight end rims.
+Editing the saved SolidCraft model from three ribs to two loses a
+stored edge reference; editing to four leaves the two new end rims
+sharp. Do not claim saved rib-count edit support. See CBPF issue #1205
+and diagnostic run 53299328535.
+
+The independent 0.05 mm³ volume tolerance and all existing expected
+values remain unchanged. The bore/slit corner difference is tracked
+separately in catalog issue #694. Agreement with the earlier
+point-selected model is regression evidence, not independent geometry
+acceptance. Keep the owner inactive until acceptance.
