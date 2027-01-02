@@ -1,0 +1,79 @@
+{
+  "execution": {
+    "import_paths": [
+      "models/**/cbpf"
+    ],
+    "native_workers": 3
+  },
+  "forge": {
+    "repository": "brainboxemb/lib.py.cad.cbpf",
+    "snapshot": "step0193",
+    "version": "5569896531dc3f8aaf96ba83e9eeef25723c6e47"
+  },
+  "models": [
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "dbc44c2f344d82c371b4539e7fa7f11048190aac",
+      "built_toolchain": {
+        "forge": {
+          "repository": "brainboxemb/lib.py.cad.cbpf",
+          "snapshot": "step0193",
+          "version": "5569896531dc3f8aaf96ba83e9eeef25723c6e47"
+        },
+        "solidcraft": {
+          "allowed_paths": [
+            "/usr/share/fonts"
+          ],
+          "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.21",
+          "version": "0.79.0"
+        }
+      },
+      "commands": "models/honeycomb-grille/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "honeycomb-grille",
+      "native": {
+        "png": "models/honeycomb-grille/model.png",
+        "sc": "models/honeycomb-grille/model.sc",
+        "step": "models/honeycomb-grille/model.step",
+        "stl": null
+      },
+      "owner": "honeycomb-grille",
+      "priority": 10,
+      "review": {
+        "build_status": "passed",
+        "failure_stage": null,
+        "message": "",
+        "preview": "current",
+        "source_sha": "dbc44c2f344d82c371b4539e7fa7f11048190aac",
+        "verification_status": "passed"
+      },
+      "root": "models/basic/honeycomb_grille",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/basic/honeycomb_grille/cbpf/model.py",
+      "verification": "full"
+    }
+  ],
+  "namespace": "test",
+  "review_run": {
+    "attempt": 1,
+    "id": 53309362402,
+    "number": 2279
+  },
+  "schema": 1,
+  "solidcraft": {
+    "allowed_paths": [
+      "/usr/share/fonts"
+    ],
+    "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.21",
+    "version": "0.79.0"
+  },
+  "source_ref": "issue/695-honeycomb-grille",
+  "source_sha": "dbc44c2f344d82c371b4539e7fa7f11048190aac",
+  "verification": "full"
+}

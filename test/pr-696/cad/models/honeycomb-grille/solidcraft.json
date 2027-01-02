@@ -1,0 +1,122 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_chamfer_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_thickness_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "HoneycombGrille",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Mounting flange",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((-(size_mm / 2)) + flange_chamfer_mm)",
+            "(-(size_mm / 2))"
+          ],
+          [
+            "(((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm)))",
+            "(-(size_mm / 2))"
+          ],
+          [
+            "((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm)",
+            "((-(size_mm / 2)) + flange_chamfer_mm)"
+          ],
+          [
+            "((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm)",
+            "(((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm)))"
+          ],
+          [
+            "(((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm) + (-flange_chamfer_mm))",
+            "((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm)"
+          ],
+          [
+            "((((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm) + (-flange_chamfer_mm)) + (-(size_mm - (2 * flange_chamfer_mm))))",
+            "((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm)"
+          ],
+          [
+            "(((((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm) + (-flange_chamfer_mm)) + (-(size_mm - (2 * flange_chamfer_mm)))) + (-flange_chamfer_mm))",
+            "(((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm) + (-flange_chamfer_mm))"
+          ],
+          [
+            "(((((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm) + (-flange_chamfer_mm)) + (-(size_mm - (2 * flange_chamfer_mm)))) + (-flange_chamfer_mm))",
+            "((((((-(size_mm / 2)) + flange_chamfer_mm) + (size_mm - (2 * flange_chamfer_mm))) + flange_chamfer_mm) + (-flange_chamfer_mm)) + (-(size_mm - (2 * flange_chamfer_mm))))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "flange_thickness_mm"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "color": "#FFD21A"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
