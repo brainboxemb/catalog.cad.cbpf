@@ -1,0 +1,16 @@
+status: concept
+maturity: low
+purpose: [example]
+section: basic
+priority: 64
+title: Honeycomb Grille
+source_files:
+  - cbpf/honeycomb_grille.py
+tagline: Chamfered mounting flange and tapered grille housing
+description: >
+  A tutorial model with a square mounting flange, an inward-tapered housing
+  and a honeycomb grille. The current draft contains the initial flange.
+parameters: 100 × 100 mm; 10 mm corner setbacks; 3 mm flange
+stages:
+  - Draw a centered 100 × 100 mm outline on XY with four 10 mm corner setbacks
+  - Extrude the mounting flange by 3 mm

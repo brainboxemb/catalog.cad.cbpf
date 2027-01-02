@@ -1,0 +1,15 @@
+# Analytic area of a square less four right triangles, times thickness.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+bodies:
+  - closed: true
+    minimum: [-50, -50, 0]
+    maximum: [50, 50, 3]
+    volume_mm3: 29400
+parameters:
+  size_mm: {value: 100, unit: mm}
+  flange_chamfer_mm: {value: 10, unit: mm}
+  flange_thickness_mm: {value: 3, unit: mm}
+appearance:
+  color: "#FFD21A"
+model_checks: true
