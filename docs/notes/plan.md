@@ -6,6 +6,8 @@ reviews. Do not start a parked design without the maintainer's decision.
 
 ## Current delivery
 
+[Honeycomb Grille #695](https://github.com/brainboxemb/catalog.cad.cbpf/issues/695): Change 0265, initial flange and requested tapered upper extrusion. Keep the owner inactive while building the tutorial. The upper polygon taper requires a separate upstream review.
+
 | Work | Next action |
 | --- | --- |
 | [#683](https://github.com/brainboxemb/catalog.cad.cbpf/issues/683) — CBPF dependency | Change 0262: target S0193 and SolidCraft 0.79.0. Verify the three drawing variants with explicit ISO 7200 selection, then all active owners and modules on the accepted immutable snapshot. The clevis tutorial passes its independent tests with S0192's mirror correction. |
