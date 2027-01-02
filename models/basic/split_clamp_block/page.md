@@ -1,6 +1,6 @@
 ## Design
 
-This draft follows the [original tutorial](https://www.youtube.com/watch?v=1drd47u-dHA).
+This model follows the [original tutorial](https://www.youtube.com/watch?v=1drd47u-dHA).
 The front profile is 140 × 140 mm, with R20 corners, a Ø90 through
 bore and an 8 mm opening to the bottom. The body is 100 mm deep.
 
@@ -22,8 +22,8 @@ the original sketches and applied features instead of fixed edge points.
 
 ## Verification status
 
-This is a draft, not an accepted catalog model. The saved model does
-not yet support changes to the number of ribs with all rib-end fillets
-regenerated. The small bore/slit corner difference between SolidCraft
-and the independent reference remains under review in
-[issue #694](https://github.com/brainboxemb/catalog.cad.cbpf/issues/694).
+The tutorial uses three ribs. Changing their count when regenerating from
+Python is supported; changing the count inside the generated SolidCraft
+file can leave rib-end fillets missing or invalid. Other tested dimensions
+remain editable. A small difference in corner blends between CAD kernels
+is documented in [issue #694](https://github.com/brainboxemb/catalog.cad.cbpf/issues/694).

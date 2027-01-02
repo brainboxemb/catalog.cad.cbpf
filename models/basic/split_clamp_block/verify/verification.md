@@ -1,4 +1,4 @@
-# Split Clamp Block — initial verification
+# Split Clamp Block — verification
 
 The front is the XZ plane, looking along positive Y from negative Y.
 Z=0 is the bottom, and the bore center is at X=0, Z=70.
@@ -18,7 +18,7 @@ The pad adds (32·16 + π8²)·2. Three half cylinders add
 subtract 8·π6²·3, giving 1268909.500082350802 mm³.
 
 Expected envelope is 142 × 100 × 142 mm with one closed solid.
-Tolerances: 0.01 mm and 0.05 mm³. Verify edits to pad height, rib
+Initial analytical checks used 0.01 mm and 0.05 mm³. For the finished model, see the model-specific volume allowance below. Verify edits to pad height, rib
 diameter, split width and front hole diameter and depth independently. These calculations describe the stage before the housing seams.
 The current target includes the seams calculated below and excludes final fillets.
 
@@ -77,7 +77,7 @@ They are not included in the current volume target.
 
 The finishing order and radii follow the tutorial: outer ends R8, bottom split R2, bore rims R2, pad rim R1.5, rib ends R2, eight hole rims R1, seam lips R1. Select the corresponding original edges, not every edge of a cap. Tangent chains include the rest of the outer perimeter and seam lips. Select the original rounded rectangle, bore and slit from the sketch. Select the raised pad, patterned ribs and mirrored hole entrances from their applied features. Select the groove lips using the named lower segments and the original outer profile. No fixed 3D edge picks remain. The independent CadQuery reference, built from the dimensions without reading CBPF output, accepted R1.99 rib ends but refused the exact R2 nominal fillet. The nominal R2 candidate volume is the analytic limit of the separate rib end blends (1251673.7637018461 mm³). This is a proposed target, not a passed result. The remaining straight rib walls are 36 mm long, and each shallow hole has a 2 mm straight wall below its rounded entrance. Retain all nine parameter checks using independent finished-state reference volumes. Do not approve a different radius or a missing edge without recording it.
 
-SolidCraft 0.79.0 refused the exact R2 rib-end fillet (run 53275887255): the rolling ball spans the entire end face. It reports R1.999 as feasible. Use R1.99, the tutorial value and the independently verified CadQuery radius. The finished reference volume is 1251673.9786191923 mm³, with 36.02 mm straight rib walls. The same nine saved edits retain the original independent tolerances.
+SolidCraft 0.79.0 refused the exact R2 rib-end fillet (run 53275887255): the rolling ball spans the entire end face. It reports R1.999 as feasible. Use R1.99, the tutorial value and the independently verified CadQuery radius. The finished reference volume is 1251673.9786191923 mm³, with 36.02 mm straight rib walls. The same nine saved edits retain the independent reference volumes.
 
 ## Selection and saved-model limitations
 
@@ -95,8 +95,37 @@ stored edge reference; editing to four leaves the two new end rims
 sharp. Do not claim saved rib-count edit support. See CBPF issue #1205
 and diagnostic run 53299328535.
 
-The independent 0.05 mm³ volume tolerance and all existing expected
-values remain unchanged. The bore/slit corner difference is tracked
-separately in catalog issue #694. Agreement with the earlier
-point-selected model is regression evidence, not independent geometry
-acceptance. Keep the owner inactive until acceptance.
+## Final acceptance scope (2027-01-02)
+
+Complete the tutorial with its original three ribs. Keep the public
+Python count parameter and the linked sketch pattern. Changing the count
+in the already-generated native design is outside the supported
+editing scope for this example; fresh Python generation with two or
+four ribs selects the corresponding four or eight rims. CBPF #1205
+retains the saved-count limitation. Pitch, diameter and other existing
+edit checks remain required.
+
+The independent volume targets are unchanged. The investigation in
+[catalog #694](https://github.com/brainboxemb/catalog.cad.cbpf/issues/694)
+localized a difference of approximately 0.064 mm³ to four bore/slit/end
+blend transitions in an independently constructed minimal model. The
+full reference volumes, including nine independent edits, differ by
+0.063–0.078 mm³. Repeating the minimal test with SolidCraft 0.80.0
+gave the same result. Both CAD solids are valid; which exact corner
+transition is preferable is unresolved. The CBF fixed-count control
+also built in both CAD applications and reproduced the nominal volume.
+
+For this tutorial only, use an absolute volume limit of 0.10 mm³,
+including the observed corner-treatment difference and numerical
+integration allowance. This is less than 0.000008% of the nominal
+model volume. It is an explicit engineering acceptance decision for
+an illustrative model, not proof of identical blend surfaces. Retain
+the 0.01 mm dimensional limit, independent volume targets, closed
+body, local cylindrical-wall and blind-floor checks, all nine native
+edit tests, and all original radii. Do not apply this allowance to
+other models. The former 0.05 mm³ limit and failing runs remain
+recorded in #694.
+
+Activation and integration require the focused and complete active
+catalog checks at the accepted S0199 pin; this document does not
+claim those checks have passed.

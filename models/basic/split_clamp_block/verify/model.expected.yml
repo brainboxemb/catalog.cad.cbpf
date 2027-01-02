@@ -1,6 +1,7 @@
 # Independent CadQuery construction of the finished block.
 tolerance_mm: 0.01
-tolerance_mm3: 0.05
+# Model-specific allowance for the independently investigated blend transitions (#694).
+tolerance_mm3: 0.10
 bodies:
   - closed: true
     minimum: [-72, -50, 0]

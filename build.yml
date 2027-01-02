@@ -1,7 +1,6 @@
 schema: 1
 branch: issue/692-split-clamp-block
-modules: []
-models: [split-clamp-block]
-tasks: [build]
+modules: all
+models: all
+tasks: [test, build]
 verification: full
-output: {scope: test}

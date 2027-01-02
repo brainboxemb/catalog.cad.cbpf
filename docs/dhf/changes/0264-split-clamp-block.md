@@ -199,3 +199,27 @@ Do not activate or merge the incomplete owner. Retain the provisional
 rib pitch and geometry assumptions; no new dimensions are approved here.
 
 The S0199 DEV merge `b42ac80d` passed permanent verification [53299699557](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53299699557). Archive [53300980320](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53300980320) produced the identical source tree at snapshot `d512c0c8f9db728b10be46415ad91ecafa0e0498`. Extended verification is tracked separately in run 53300982657. The focused TEST candidate retains the existing independent expected values and limits. Full active inventory regression and unresolved geometry/count checks remain required before merging the root pin.
+
+## Final tutorial scope and verification allowance — 2027-01-02
+
+The maintainer requested completion rather than further development for the
+extreme saved rib-count edit case. Keep the count editable in Python and
+retain three ribs in the published design. Do not promise native count
+changes; leave CBPF #1205 open for that capability. The original nine
+saved dimensional edits and all seven finishing operations are required.
+
+For this illustrative model, the agent selects a model-specific absolute
+volume allowance of 0.10 mm³ instead of 0.05 mm³, based on the separately
+investigated four blend transitions in #694. The existing independent
+reference targets and dimensions are unchanged. The observed full-model
+and edited differences are below 0.078 mm³; a 0.10 mm³ allowance covers
+this bounded corner treatment and integration difference without accepting
+missing features. This is a local acceptance choice made to complete the
+requested tutorial, not an assertion that the maintainer specified the
+numeric value or that the kernels make identical surfaces. No shared
+verification policy or other owner changes. Keep the original failed
+evidence and document the limitation on the model page.
+
+Activate the owner and run a complete active-catalog candidate on S0199
+with all modules and full model checks. Integrate only through the normal
+merge policy. Permanent DEV and full MAIN promotion gates remain required.

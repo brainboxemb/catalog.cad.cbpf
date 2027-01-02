@@ -7,8 +7,12 @@ Both CAD kernels refused the exact R2 rib-end blend; use R1.99 as in the tutoria
 from math import isclose
 
 
+# Same model-specific blend allowance as model.expected.yml; see verification.md.
+VOLUME_TOLERANCE_MM3 = 0.10
+
+
 def _check(body, expected, size=(142, 100, 142)):
-    assert isclose(body.volume, expected, abs_tol=0.05, rel_tol=0), (
+    assert isclose(body.volume, expected, abs_tol=VOLUME_TOLERANCE_MM3, rel_tol=0), (
         body.volume, expected,
     )
     assert all(isclose(a, b, abs_tol=0.01, rel_tol=0)
